@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewpoint" content=" width=device-width, initial-scale=1.0">
+  <title>BioLearn: Interactive Biology Education Platform</title>
+
+  <link rel="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+    
+</head>
+
+<body>
+  <header>
+    <h1>BioLearn: Interactive Biology Education Platform</h1>
+    <p>Enhancing high school biology through engaging, interactive tools</p>
+  </header>
+  <nav>
+    <button class="active" onclick="showSection('home', this)">Home</button>
+    <button onclick="showSection('topics', this)">Topics</button>
+    <button onclick="showSection('quizzes', this)">Quizzes</button>
+    <button onclick="showSection('resources', this)">Resources</button>
+  </nav>
+  
+    <!-- HOME -->
+    <section id="home" class="section active">
+      <div id="login-area">
+        <div class="login-container">
+          <div class="login-card" id="card-login">
+            <div class="login-header">Login Form</div>
+            <form class="login-form" onsubmit="return loginUser(event)">
+              <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" id="login-username" placeholder="Email or Username" autocomplete="username" required>
+              </div>
+
+              <div class="input-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" id="login-password" placeholder="Password" autocomplete="current-password" required>
+              </div>
+              <a href="#" class="forgot-link" onclick="alert('Password reset is not available in this demo.')">Forgot password?</a>
+              <button class="login-btn" type="submit">Login</button>
+              <div id="login-message" class="msg"></div>
+            </form>
+            <div class="signup-link">
+              Not a member?
+              <a onclick="showSignup()" id="signup-now-link">Signup now</a>
+            </div>
+          </div>
+          
+          <!-- Signup Popup (hidden by default) -->
+          <div class="login-card" id="card-signup" style="display:none;">
+            <div class="login-header">Signup Form</div>
+            <form class="login-form" onsubmit="return signupUser(event)">
+              <div class="input-group">
+                <i class="fa fa-user"></i>
+                <input type="text" id="signup-username" placeholder="Desired Username" autocomplete="username" required>
+              </div>
+              <div class="input-group">
+                <i class="fa fa-lock"></i>
+                <input type="password" id="signup-password" placeholder="Password" autocomplete="new-password" required>
+              </div>
+              <button class="login-btn" type="submit">Create Account</button>
+              <div id="signup-message" class="msg"></div>
+            </form>
+            <div class="signup-link">
+              Already have an account?
+              <a onclick="showLogin()">Back to Login</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="welcome-user" style="display:none"></div>
+      <div style="margin:55px auto 0 auto;max-width:420px;text-align:center;">
+        <h2 style="color:var(--primary);margin-bottom:10px;">Welcome to BioLearn!</h2>
+        <p style="color:var(--primary);font-size:1.11em;">
+          BioLearn is a formal web platform designed for high school students to learn biology interactively.
+          Discover animated diagrams, challenge yourself with quizzes, and access top resources.
+        </p>
+      </div>
+    </section>
+    <!-- Topics -->
+    <section id="topics" class="section">
+      <div class="section-card">
+        <h2>Biology Topics</h2>
+        <div class="topic-list">
+          <div class="topic-card" onclick="showTopicDetail('Cells')">Cells</div>
+          <div class="topic-card" onclick="showTopicDetail('Genetics')">Genetics</div>
+          <div class="topic-card" onclick="showTopicDetail('Ecology')">Ecology</div>
+          <div class="topic-card" onclick="showTopicDetail('Human Body')">Human Body</div>
+          <div class="topic-card" onclick="showTopicDetail('Evolution')">Evolution</div>
+        </div>
+        <div id="topicDetail"></div>
+      </div>
+    </section>
+    <!-- Quizzes -->
+    <section id="quizzes" class="section">
+      <div class="section-card">
+        <h2>Biology Quiz</h2>
+        <div id="quizContent"></div>
+      </div>
+    </section>
+    <!-- Resources -->
+    <section id="resources" class="section">
+      <div class="section-card">
+        <h2>Resources</h2>
+        <ul>
+          <li><a href="https://www.khanacademy.org/science/biology" target="_blank">Khan Academy Biology</a></li>
+          <li><a href="https://www.youtube.com/c/crashcourse" target="_blank">CrashCourse Biology</a></li>
+          <li><a href="https://www.nature.com/scitable" target="_blank">Nature Education</a></li>
+        </ul>
+      </div>
+    </section>
+
+  <script src="js/script.js"></script>
+  
+</body>
+</html>
